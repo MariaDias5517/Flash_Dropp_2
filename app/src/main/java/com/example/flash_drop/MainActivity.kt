@@ -25,7 +25,7 @@ class MainActivity : AppCompatActivity() {
 
         val devices = listOf(
             Device("Moto G", "Disponível", R.drawable.mobile),
-            Device("Legion", "Disponível", R.drawable.laptop),
+            Device("Moto Honda", "Disponível", R.drawable.mobile),
             Device("Samsung A12", "Disponível", R.drawable.mobile),
             Device("Galaxy S24 Ultra", "Disponível", R.drawable.mobile),
             Device("Windows", "Disponível", R.drawable.laptop),
@@ -42,7 +42,7 @@ class MainActivity : AppCompatActivity() {
             FileItem("Foto02.jpg", "Enviado para: Moto E20", R.drawable.ic_image)
         )
 
-        // 👉 Adapter de Devices (clique abre a AnexoActivity)
+        // Adapter de Devices (clique abre a AnexoActivity)
         devicesAdapter = DevicesAdapter(devices) { device ->
             val intent = Intent(this, AnexoActivity::class.java)
             intent.putExtra("deviceName", (device as Device).name)
@@ -50,17 +50,17 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-        // 👉 Adapter de Files
+        // Adapter de Files QUE SAO OS ARQUIVOSSS
         filesAdapter = FilesAdapter(files)
 
-        // Configuração RecyclerView
+        // Configuração RecyclerView DOS DEVICES QUE ESTAO DISPONÍVEIS
         rvDevices.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         rvDevices.adapter = devicesAdapter
 
         rvFiles.layoutManager = LinearLayoutManager(this)
         rvFiles.adapter = filesAdapter
 
-        // Botões de histórico
+        // Botões de histórico ELE VAI PRA A TELA DE HISTORICO
         val btnHistorico = findViewById<Button>(R.id.btnHistorico)
         val btnHistoricoImg = findViewById<ImageButton>(R.id.btnHistoricoImg)
 
@@ -72,4 +72,6 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, HistoricoActivity::class.java))
         }
     }
+
+
 }

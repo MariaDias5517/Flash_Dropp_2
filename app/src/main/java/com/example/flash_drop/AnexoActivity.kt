@@ -23,17 +23,17 @@ import androidx.core.view.WindowInsetsCompat
 
 class AnexoActivity : AppCompatActivity() {
 
-    // Referência do container de arquivos (vamos inicializar no onCreate)
     private lateinit var filesContainer: LinearLayout
 
-    // Lançador de arquivo
-    private val pickFileLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) {
+    // Aqui ele vai lancar o arquivo
+    private val pickFilesLauncher = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris: List<Uri> ->
+        uris?.forEach { uri ->
             val fileName = getFileName(uri)
             addFileToList(fileName)
         }
     }
 
+    // ESSA TELA AQUI É A TELA DE ANEXAR ARQUIVO
     @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +48,7 @@ class AnexoActivity : AppCompatActivity() {
         val deviceName = intent.getStringExtra("deviceName")
         Toast.makeText(this, "Anexando arquivo para: $deviceName", Toast.LENGTH_LONG).show()
 
-        // Inicializa container de arquivos
+        // Inicializar os container de arquivos
         filesContainer = findViewById(R.id.filesContainer)
 
         // Ajusta padding para barras do sistema
@@ -58,7 +58,7 @@ class AnexoActivity : AppCompatActivity() {
             insets
         }
 
-        // CONFIGURAÇÃO DO SPINNER
+        // CONFIGURAÇÃO DO SPINNER QUE É O QUE PARECE OS TIPOS DE ARQUIVO QUE A PESSOA VAI COLOCAR LA
         val spinner = findViewById<Spinner>(R.id.spinnerTipoArquivo)
         val tipos = resources.getStringArray(R.array.tipos_arquivo)
 
@@ -83,12 +83,11 @@ class AnexoActivity : AppCompatActivity() {
         spinner.adapter = adapter
         spinner.setSelection(0)
 
-        // Botão de Anexar
         val btnAnexar = findViewById<Button>(R.id.btnAnexar)
-        btnAnexar.setOnClickListener {
-            pickFileLauncher.launch("*/*") // Aceita qualquer tipo de arquivo
-        }
+    btnAnexar.setOnClickListener {
+        pickFilesLauncher.launch(arrayOf("*/*"))
     }
+}
 
     private fun getFileName(uri: Uri): String {
         var name = "Arquivo"
@@ -100,8 +99,6 @@ class AnexoActivity : AppCompatActivity() {
         }
         return name
     }
-
-
 
     private fun addFileToList(fileName: String) {
         val textView = TextView(this).apply {
